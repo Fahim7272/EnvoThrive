@@ -1,0 +1,186 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.last-update {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+.dashboard {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.gauges-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.gauge-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.gauge-card:hover {
+    transform: translateY(-5px);
+}
+
+.gauge-card h3 {
+    margin-bottom: 15px;
+    color: #495057;
+    font-size: 1.2em;
+}
+
+.gauge-value {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #28a745;
+    margin-top: 10px;
+}
+
+.chart-container {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.chart-container h3 {
+    margin-bottom: 20px;
+    color: #495057;
+    text-align: center;
+}
+
+.chart-controls {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.chart-controls select {
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+#historicalChart {
+    max-height: 400px;
+}
+
+@media (max-width: 768px) {
+    .gauges-container {
+        grid-template-columns: 1fr;
+    }
+    
+    header h1 {
+        font-size: 2em;
+    }
+    
+    .container {
+        padding: 10px;
+    }
+}
+
+.gauge-card canvas {
+    max-width: 200px !important;
+    max-height: 200px !important;
+    margin: 0 auto;
+}
+
+.gauge-card {
+    position: relative;
+}
+
+.gauge-value {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #333;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Status indicator styles */
+.status-good {
+    border-left: 4px solid #28a745;
+}
+
+.status-warning {
+    border-left: 4px solid #ffc107;
+}
+
+.status-danger {
+    border-left: 4px solid #dc3545;
+}
+
+.gauge-card {
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+.chart-controls {
+    text-align: center;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.chart-controls select {
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+    background: white;
+}
+
+.data-info {
+    font-size: 0.9em;
+    color: #666;
+    background: #f0f0f0;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+#dataPointsCount {
+    font-weight: 500;
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Plant Monitoring System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@2.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 EnviroThrive Automated Plant Care Ecosystem</h1>
+            <div class="last-update">Last Update: <span id="lastUpdate">--</span></div>
+        </header>
+
+        <div class="dashboard">
+            <!-- Real-time Gauges -->
+            <div class="gauges-container">
+                <div class="gauge-card">
+                    <h3>Temperature</h3>
+                    <canvas id="tempGauge" width="200" height="200"></canvas>
+                    <div class="gauge-value" id="tempValue">--°C</div>
+                </div>
+                
+                <div class="gauge-card">
+                    <h3>Humidity</h3>
+                    <canvas id="humidityGauge" width="200" height="200"></canvas>
+                    <div class="gauge-value" id="humidityValue">--%</div>
+                </div>
+                
+                <div class="gauge-card">
+                    <h3>Soil Moisture</h3>
+                    <canvas id="soilGauge" width="200" height="200"></canvas>
+                    <div class="gauge-value" id="soilValue">--%</div>
+                </div>
+                
+                <div class="gauge-card">
+                    <h3>Light Intensity</h3>
+                    <canvas id="lightGauge" width="200" height="200"></canvas>
+                    <div class="gauge-value" id="lightValue">--%</div>
+                </div>
+            </div>
+
+            <!-- Historical Data Chart -->
+            <div class="chart-container">
+                <h3>Historical Data</h3>
+                <div class="chart-controls">
+                    <select id="timeRange">
+                        <option value="1">Last 1 Hour</option>
+                        <option value="6">Last 6 Hours</option>
+                        <option value="12">Last 12 Hours</option>
+                        <option value="24" selected>Last 24 Hours</option>
+                        <option value="48">Last 48 Hours</option>
+                        <option value="72">Last 3 Days</option>
+                        <option value="168">Last 7 Days</option>
+                        <option value="720">Last 30 Days</option>
+                        <option value="all">All Time Data</option>
+                    </select>
+                    <div class="data-info">
+                        <span id="dataPointsCount">Loading...</span>
+                    </div>
+                </div>
+                <canvas id="historicalChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
